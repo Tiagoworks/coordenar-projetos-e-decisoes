@@ -1,5 +1,7 @@
 # Índice de roteamento das 14 skills da suíte
 
+**Quando usar:** descoberta, recomendação, governança ou composição mínima de skills da suíte sem inflar o contexto.
+
 Escolha a menor combinação de skills capaz de resolver o objetivo do usuário com território exclusivo, sem sobreposição nem excesso de contexto.
 
 ## Mapa oficial das 14 skills da suíte

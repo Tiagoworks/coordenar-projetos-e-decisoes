@@ -1,5 +1,7 @@
 # Auditoria, regressão e melhoria de skills
 
+**Quando usar:** retrospectiva técnica, diagnóstico de falhas recorrentes de agentes ou auditoria/evolução controlada de skills.
+
 Diagnostique defeitos recorrentes na execução de agentes, valide ajustes com bateria controlada antes e depois e mantenha o pacote de skills enxuto sem regressões.
 
 ## Quando abrir uma revisão de skill

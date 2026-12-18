@@ -1,5 +1,7 @@
 # Orquestração executiva e log de decisões
 
+**Quando usar:** priorização de frentes concorrentes, resumos executivos, pautas semanais, delegação ou log de decisões.
+
 Priorize frentes concorrentes, registre decisões, monte resumos executivos de status e pautas semanais e defina escalonamento claro. Para ideação aberta de conceitos ou ofertas do zero, delegue para `work-brainstorm`; para compactação de tokens ou handoff técnico de sessão longa, delegue para `gerenciar-contexto-e-memoria`.
 
 ## Estrutura de registro de decisão

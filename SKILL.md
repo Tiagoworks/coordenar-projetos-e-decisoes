@@ -1,6 +1,6 @@
 ---
 name: coordenar-projetos-e-decisoes
-description: "Skill Coordenar Projetos e Decisões: maestro operacional para priorizar frentes concorrentes, registrar decisões, montar resumos executivos, rotear qual skill da suíte usar e rodar retrospectivas de melhoria. Não use para codar/depurar, auditoria multi-ciclo (cyclic-worker-team) nem compactar contexto."
+description: "Skill Agent Coordenar Projetos e Decisões: maestro operacional para priorizar frentes concorrentes, registrar decisões, montar resumos executivos, rotear qual skill da suíte usar e rodar retrospectivas de melhoria. Otimizada para economia de janela de contexto (carregamento progressivo). Não use para codar/depurar, auditoria multi-ciclo (cyclic-worker-team) nem compactar contexto."
 license: MIT
 metadata:
   author: Tiagoworks
@@ -30,6 +30,17 @@ Carregue apenas a referência necessária para a demanda atual:
 1. **Orquestração executiva e decisões:** priorizar frentes concorrentes, preparar resumos executivos de status, montar pautas e manter log de decisões. Carregue `references/orquestracao-executiva-e-decisoes.md`.
 2. **Descoberta e composição de skills:** indicar qual skill usar ou como combinar skills ortogonais sem inflar contexto. Carregue `references/indice-de-roteamento-de-skills.md`.
 3. **Auditoria e melhoria contínua:** conduzir retrospectiva técnica, isolar a camada do defeito e validar ajustes em skills com bateria controlada antes e depois. Carregue `references/observabilidade-e-melhoria.md`.
+
+## Execução agêntica adaptativa
+
+Antes de executar, avalie os 3 pontos de análise objetivos abaixo. **Regra de decisão:** se **1 ou mais** critérios forem verdadeiros, execute no **Modo em Etapas**; só use **Modo Direto** se **TODOS** forem falsos.
+
+1. Envolve 2 ou mais frentes concorrentes ou conflito de prioridade.
+2. Exige log de decisões, resumo executivo ou delegação com donos e prazos.
+3. Envolve auditoria, diagnóstico ou retrospectiva de melhoria de skills.
+
+- **Modo Direto (1 passada):** todos os critérios acima falsos (indicar 1 skill, ajustar uma prioridade única ou responder dúvida pontual). Execute direto sem burocracia nem sub-etapas extras.
+- **Modo em Etapas (gates `PASS`/`CORRIGIR`):** 1 ou mais critérios verdadeiros. Divida o trabalho em etapas dinâmicas (triagem, leitura seletiva da referência e entrega/diagnóstico) com gates binários (`PASS`/`CORRIGIR`). Se um gate reprovar (ex.: ação sem dono/prazo marcado como `não informado`, sobreposição de skills ou proposta sem evidência), aplique loop cirúrgico apenas na etapa em `CORRIGIR` até fechar `PASS`.
 
 ## Ordem de execução
 
